@@ -14,7 +14,9 @@ require_once __DIR__ . '/../src/services/category-service.php';
 
 echo PHP_EOL . "--- PRODUCT AND CATEGORY TESTS ---" . PHP_EOL;
 
-// ---------------- Product class tests ----------------
+// =========================================================================
+// [Product Class & Edge Values]
+// =========================================================================
 assertTrue(
     class_exists('Product'),
     'Product class exists'
@@ -64,7 +66,9 @@ assertEquals(-3, $edgeProduct->getStockQuantity(), 'Product stores negative stoc
 $edgeProduct->setPrice('not-a-number');
 assertEquals('not-a-number', $edgeProduct->getPrice(), 'Product setter accepts non-numeric string without throwing');
 
-// ---------------- Category class tests ----------------
+// =========================================================================
+//  Category Class Tests]
+// =========================================================================
 assertTrue(
     class_exists('Category'),
     'Category class exists'
@@ -79,7 +83,10 @@ $category->setCategoryName('Art Supplies');
 assertEquals(5, $category->getCategoryId(), 'Category setCategoryId updates categoryId');
 assertEquals('Art Supplies', $category->getCategoryName(), 'Category setCategoryName updates categoryName');
 
-// ---------------- product-service tests ----------------
+// =========================================================================
+// [product-service Guard & CRUD Tests]
+// searchProducts("'", 'all') or create/update/delete below.
+// =========================================================================
 assertTrue(function_exists('createProduct'), 'createProduct function exists');
 assertTrue(function_exists('buildProductFromRow'), 'buildProductFromRow function exists');
 assertTrue(function_exists('getAllProducts'), 'getAllProducts function exists');
@@ -141,7 +148,9 @@ if ($createdProductId > 0) {
     assertNull(getProductById($createdProductId), 'Deleted product no longer found');
 }
 
-// ---------------- category-service tests ----------------
+// =========================================================================
+// [category-service Tests]
+// =========================================================================
 assertTrue(function_exists('getAllCategories'), 'getAllCategories function exists');
 assertTrue(function_exists('getCategoryById'), 'getCategoryById function exists');
 assertTrue(function_exists('createCategory'), 'createCategory function exists');
